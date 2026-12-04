@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Candle Keys</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"><div class="fog f1"></div><div class="fog f2"></div><div class="vignette"></div></div>
+<div id="shadow"></div>
+<canvas id="grain"></canvas><div id="vhs"></div><div id="glow"></div><div id="fade"></div>
+<div id="eyes"><span></span><span></span></div>
+
+<main id="app">
+  <!-- MENU -->
+  <section id="s-menu" class="screen active">
+    <div class="logo">
+      <div class="flame"><div class="fl"></div></div>
+      <h1 id="m-title" data-i="title">Candle Keys</h1>
+      <p class="tag" data-i="tagline">Escape the haunted house</p>
+    </div>
+    <div class="inv"><span>💡 <b id="m-hints">0</b></span><span>❤️ <b id="m-lives">0</b></span></div>
+    <div class="menu-btns">
+      <button class="btn primary" id="b-play" data-i="play">Play</button>
+      <button class="btn" id="b-levels" data-i="levels">Rooms</button>
+      <button class="btn" id="b-shop">⭐ <span data-i="shop">Shop</span></button>
+      <button class="btn" id="b-invite">👥 <span data-i="invite">Invite a friend</span></button>
+      <div class="row">
+        <button class="btn small" id="b-notes">📜 <span data-i="notes">Notes</span></button>
+        <button class="btn small" id="b-top">🏆 <span data-i="top">Top</span></button>
+        <button class="btn small" id="b-settings">⚙️ <span data-i="settings">Settings</span></button>
+      </div>
+    </div>
+    <p class="note" id="m-note"></p>
+  </section>
+
+  <!-- LEVELS -->
+  <section id="s-levels" class="screen">
+    <h2 data-i="levels">Rooms</h2>
+    <div id="lv-grid" class="lv-grid"></div>
+  </section>
+
+  <!-- GAME -->
+  <section id="s-game" class="screen">
+    <header class="hud">
+      <div class="hud-l"><b id="g-room">Room 1</b><small id="g-type"></small></div>
+      <div class="hud-r"><span id="g-timer"></span> <span id="g-hearts"></span></div>
+    </header>
+    <div class="hud2"><span id="g-meter"></span></div>
+    <div id="stage"></div>
+    <footer class="gfoot">
+      <button class="btn small" id="b-hint">💡 <span data-i="hint">Hint</span> (<b id="g-hints">0</b>)</button>
+      <button class="btn small ghost" id="b-quit" data-i="menu">Menu</button>
+    </footer>
+  </section>
+
+  <!-- SHOP -->
+  <section id="s-shop" class="screen">
+    <h2>⭐ <span data-i="shop">Shop</span></h2>
+    <div class="inv"><span>💡 <b class="v-hints">0</b></span><span>❤️ <b class="v-lives">0</b></span></div>
+    <div id="shop-list"></div>
+    <p class="note" id="shop-note"></p>
+  </section>
+
+  <!-- NOTES -->
+  <section id="s-notes" class="screen">
+    <h2>📜 <span data-i="notes">Notes</span></h2>
+    <div id="notes-list"></div>
+  </section>
+
+  <!-- TOP -->
+  <section id="s-top" class="screen">
+    <h2>🏆 <span data-i="top">Top</span></h2>
+    <ol id="top-list"></ol>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="s-settings" class="screen">
+    <h2>⚙️ <span data-i="settings">Settings</span></h2>
+    <label class="set"><span data-i="sound">Sound</span><button class="tog" id="t-sound"></button></label>
+    <label class="set"><span data-i="scares">Jump scares</span><button class="tog" id="t-scares"></button></label>
+    <h3 data-i="diff">Difficulty</h3>
+    <div id="diff-list" class="diff-list"></div>
+    <h3 data-i="language">Language</h3>
+    <div id="lang-list" class="lang-list"></div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden"><div class="card"><h2 id="md-title"></h2><p id="md-text"></p><div id="md-btns"></div></div></div>
+<div id="toast"></div>
+<div id="flash"></div>
+
+<script src="i18n.js"></script>
+<script src="owner_key.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
